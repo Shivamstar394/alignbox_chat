@@ -1,0 +1,47 @@
+version: '3.8'
+
+services:
+  mongo:
+    image: mongo:7.0
+    container_name: saas-crm-mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: password
+    volumes:
+      - mongo_data:/data/db
+    networks:
+      - saas-crm-network
+
+  server:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    container_name: saas-crm-server
+    restart: unless-stopped
+    ports:
+      - "4000:4000"
+    environment:
+      NODE_ENV: development
+      PORT: 4000
+      MONGO_URI: mongodb://admin:password@mongo:27017/saas-crm?authSource=admin
+      JWT_SECRET: your-super-secret-jwt-key-here
+      JWT_ACCESS_EXPIRES: 15m
+      JWT_REFRESH_EXPIRES: 30d
+      FRONTEND_ORIGIN: http://localhost:3000
+      STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY}
+      STRIPE_WEBHOOK_SECRET: ${STRIPE_WEBHOOK_SECRET}
+      DOCKER_IMAGE_NAME: saas-crm-server
+    depends_on:
+      - mongo
+    networks:
+      - saas-crm-network
+
+volumes:
+  mongo_data:
+
+networks:
+  saas-crm-network:
+    driver: bridge
