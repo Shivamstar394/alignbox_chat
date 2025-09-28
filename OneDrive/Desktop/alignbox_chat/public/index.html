@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Alignbox Chat - Assignment</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="chat-header">
+      <button id="backBtn" class="icon-btn">&larr;</button>
+      <div class="header-title">
+        <div class="avatar"></div>
+        <div>
+          <div class="group-name">Fun Friday Group</div>
+          <div class="sub">Anonymously Chat group_With_Anonymous ON</div>
+        </div>
+      </div>
+      <div class="anonymous-toggle" title="Toggle anonymous">
+        <label><input type="checkbox" id="anonToggle" checked> Anonymous</label>
+      </div>
+    </header>
+
+    <main id="chatArea" class="chat-area"></main>
+
+    <div class="notice">Now you're appearing as <strong id="appearanceLabel">Anonymous</strong>!</div>
+
+    <footer class="chat-footer">
+      <input id="nameInput" placeholder="Your name (for non-anonymous)" />
+      <div class="compose">
+        <input id="messageInput" placeholder="Type a message ..." />
+        <button id="sendBtn" class="send-btn">➤</button>
+      </div>
+    </footer>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
